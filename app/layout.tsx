@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   description:
     "وقت‌نگار یک داشبورد فارسی برای مدیریت زمان، کارها و عادت‌هاست؛ با نمای روزانه، تقویم، یادداشت‌ها و تم روشن و تیره.",
   applicationName: "وقت‌نگار",
+  verification: {
+    google: "4q8PdAqJzjoWTVZ5ONUO1BwZnLlJlp-HOr4RUxUBetU",
+  },
   icons: { icon: `${basePath}/icons/vaghtnegar-icon.svg` },
   keywords: [
     "وقت‌نگار",
