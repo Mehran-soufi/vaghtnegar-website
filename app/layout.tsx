@@ -10,38 +10,88 @@ const iranianSans = localFont({
   display: "swap",
 });
 
+const siteUrl = "https://mehran-soufi.github.io/vaghtnegar-website/";
+const siteImage =
+  "https://mehran-soufi.github.io/vaghtnegar-website/dashboard-v2.png";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+
   title: "وقت‌نگار | داشبورد فارسی مدیریت زمان، کارها و عادت‌ها",
+
   description:
     "وقت‌نگار یک داشبورد فارسی برای مدیریت زمان، کارها و عادت‌هاست؛ با نمای روزانه، تقویم، یادداشت‌ها و تم روشن و تیره.",
+
   applicationName: "وقت‌نگار",
+
   verification: {
     google: "4q8PdAqJzjoWTVZ5ONUO1BwZnLlJlp-HOr4RUxUBetU",
   },
-  icons: { icon: `${basePath}/icons/vaghtnegar-icon.svg` },
+
   keywords: [
     "وقت‌نگار",
     "مدیریت زمان",
     "داشبورد فارسی",
     "مدیریت کارها",
-    "عادت‌ها",
+    "مدیریت وظایف",
+    "مدیریت عادت‌ها",
     "تقویم شمسی",
+    "افزونه مدیریت زمان",
   ],
+
+  alternates: {
+    canonical: siteUrl,
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+
   openGraph: {
-    title: "وقت‌نگار | داشبورد فارسی مدیریت زمان، کارها و عادت‌ها",
-    description:
-      "روزت را از یک جای روشن‌تر شروع کن؛ با داشبورد فارسی وقت‌نگار.",
-    locale: "fa_IR",
     type: "website",
+    locale: "fa_IR",
+    url: siteUrl,
+    siteName: "وقت‌نگار",
+    title: "وقت‌نگار | داشبورد فارسی مدیریت زمان",
+    description:
+      "مدیریت زمان، وظایف، عادت‌ها، یادداشت‌ها و تقویم فارسی در یک داشبورد شخصی.",
     images: [
       {
-        url: `${basePath}/dashboard-v2.png`,
+        url: siteImage,
         width: 4000,
         height: 1370,
-        alt: "داشبورد نسخهٔ دوم وقت‌نگار در تم روشن و تیره",
+        alt: "نمای داشبورد افزونه وقت‌نگار",
       },
     ],
   },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "وقت‌نگار | داشبورد فارسی مدیریت زمان",
+    description:
+      "مدیریت زمان، وظایف، عادت‌ها، یادداشت‌ها و تقویم فارسی در یک داشبورد شخصی.",
+    images: [siteImage],
+  },
+
+  icons: {
+    icon: `${basePath}/vaghtnegar-website/icons/vaghtnegar-icon.svg`,
+  },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "وقت‌نگار",
+  description:
+    "داشبورد فارسی مدیریت زمان، وظایف، عادت‌ها، یادداشت‌ها و تقویم شمسی.",
+  applicationCategory: "ProductivityApplication",
+  url: siteUrl,
+  image: siteImage,
 };
 
 export default function RootLayout({
@@ -49,7 +99,15 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fa" dir="rtl">
-      <body className={iranianSans.variable}>{children}</body>
+      <body className={iranianSans.variable}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
