@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
-const siteUrl = "https://mehran-soufi.github.io/vaghtnegar-website";
+const siteUrl = "https://vaght-negar.ir";
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return [

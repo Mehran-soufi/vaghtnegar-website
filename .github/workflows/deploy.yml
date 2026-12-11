@@ -29,9 +29,7 @@ jobs:
 
       - name: Build static site
         run: npm run build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /vaghtnegar-website
-
+      
       - name: Preserve Next.js assets on GitHub Pages
         run: touch ./out/.nojekyll
 

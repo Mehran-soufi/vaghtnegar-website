@@ -2,17 +2,16 @@ import type { Metadata } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 const iranianSans = localFont({
   src: "../public/fonts/Iranian Sans.ttf",
   variable: "--font-iranian-sans",
   display: "swap",
 });
 
-const siteUrl = "https://mehran-soufi.github.io/vaghtnegar-website/";
-const siteImage =
-  "https://mehran-soufi.github.io/vaghtnegar-website/dashboard-v2.png";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+const siteUrl = "https://vaght-negar.ir/";
+const siteImage = "https://vaght-negar.ir/dashboard-v2.png";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -79,7 +78,7 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: `${basePath}/vaghtnegar-website/icons/vaghtnegar-icon.svg`,
+    icon: `${basePath}/icons/vaghtnegar-icon.svg`,
   },
 };
 
