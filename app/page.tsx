@@ -144,9 +144,9 @@ export default function Home() {
               <span className="title-dot">.</span>
             </h1>
             <p className="hero-lead">
-              وقت‌نگار یک داشبورد فارسی برای مدیریت زمان، کارها و عادت‌هاست.
-              نمای روزانه، تقویم، یادداشت‌ها و ابزارهای موردنیازت را در فضایی
-              یکپارچه داشته باش.
+              وقت‌نگار یک افزونه مرورگر با داشبورد فارسی برای مدیریت زمان، وظایف
+              و عادت‌هاست. با تقویم شمسی، یادداشت‌ها، نمای روزانه و ابزارهای
+              کاربردی، برنامه‌های روزانه‌ات را در یک فضای یکپارچه مدیریت کن.
             </p>
             <div className="hero-actions">
               <ScrollButton target="install" className="button button-primary">
@@ -186,9 +186,9 @@ export default function Home() {
           data-reveal="up"
         >
           <div className="preview-top">
-            <div>
-              <span className="live-dot" /> نمای نسخهٔ دوم
-            </div>
+            <h2>
+              <span className="live-dot" /> نمای داشبورد فارسی وقت‌نگار
+            </h2>
             <div className="theme-pills">
               <span className="dark-pill">● حالت تیره</span>
               <span className="light-pill">● حالت روشن</span>
@@ -221,8 +221,9 @@ export default function Home() {
                 <span>روزت دست خودت است.</span>
               </h2>
               <p>
-                از نمای روزانه تا پنل‌های کاری؛ وقت‌نگار کمک می‌کند چیزهای مهم
-                را دم دست نگه داری.
+                وقت‌نگار ابزارهای موردنیاز برای مدیریت روزانه را در یک داشبورد
+                فارسی جمع می‌کند؛ از ثبت و پیگیری وظایف و عادت‌ها تا
+                یادداشت‌برداری، تقویم شمسی و بررسی اطلاعات آب‌وهوا و بازار.
               </p>
             </div>
             <div className="feature-grid">
