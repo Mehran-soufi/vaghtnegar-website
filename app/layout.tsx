@@ -89,8 +89,18 @@ const structuredData = {
   description:
     "داشبورد فارسی مدیریت زمان، وظایف، عادت‌ها، یادداشت‌ها و تقویم شمسی.",
   applicationCategory: "ProductivityApplication",
+  softwareVersion: "2.0.0",
   url: siteUrl,
   image: siteImage,
+  featureList: [
+    "مدیریت وظایف",
+    "مدیریت عادت‌ها",
+    "تقویم شمسی",
+    "یادداشت‌برداری",
+    "داشبورد مدیریت زمان",
+    "نمایش آب‌وهوا و قیمت بازار",
+    "تم روشن و تیره",
+  ],
 };
 
 export default function RootLayout({
