@@ -10,16 +10,17 @@ const iranianSans = localFont({
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-const siteUrl = "https://vaght-negar.ir/";
+const siteUrl = "https://vaght-negar.ir";
 const siteImage = "https://vaght-negar.ir/dashboard-v2.png";
+const siteTitle = "وقت‌نگار | افزونهٔ فارسی مدیریت زمان و کارها";
+const siteDescription =
+  "وقت‌نگار افزونه‌ای فارسی برای مدیریت زمان، وظایف و عادت‌هاست؛ با داشبورد روزانه، تقویم شمسی، یادداشت‌ها و ابزارهای کاربردی در صفحهٔ تب جدید مرورگر.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
-  title: "وقت‌نگار | داشبورد فارسی مدیریت زمان، کارها و عادت‌ها",
-
-  description:
-    "وقت‌نگار یک داشبورد فارسی برای مدیریت زمان، کارها و عادت‌هاست؛ با نمای روزانه، تقویم، یادداشت‌ها و تم روشن و تیره.",
+  title: siteTitle,
+  description: siteDescription,
 
   applicationName: "وقت‌نگار",
 
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   ],
 
   alternates: {
-    canonical: siteUrl,
+    canonical: "/",
   },
 
   robots: {
@@ -54,26 +55,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fa_IR",
-    url: siteUrl,
+    url: `${siteUrl}/`,
     siteName: "وقت‌نگار",
-    title: "وقت‌نگار | داشبورد فارسی مدیریت زمان",
-    description:
-      "مدیریت زمان، وظایف، عادت‌ها، یادداشت‌ها و تقویم فارسی در یک داشبورد شخصی.",
+    title: siteTitle,
+    description: siteDescription,
     images: [
       {
         url: siteImage,
         width: 4000,
         height: 1370,
-        alt: "نمای داشبورد افزونه وقت‌نگار",
+        alt: "نمای داشبورد افزونهٔ فارسی وقت‌نگار در حالت روشن و تیره",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "وقت‌نگار | داشبورد فارسی مدیریت زمان",
-    description:
-      "مدیریت زمان، وظایف، عادت‌ها، یادداشت‌ها و تقویم فارسی در یک داشبورد شخصی.",
+    title: siteTitle,
+    description: siteDescription,
     images: [siteImage],
   },
 
@@ -84,22 +83,35 @@ export const metadata: Metadata = {
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "وقت‌نگار",
-  description:
-    "داشبورد فارسی مدیریت زمان، وظایف، عادت‌ها، یادداشت‌ها و تقویم شمسی.",
-  applicationCategory: "ProductivityApplication",
-  softwareVersion: "2.0.0",
-  url: siteUrl,
-  image: siteImage,
-  featureList: [
-    "مدیریت وظایف",
-    "مدیریت عادت‌ها",
-    "تقویم شمسی",
-    "یادداشت‌برداری",
-    "داشبورد مدیریت زمان",
-    "نمایش آب‌وهوا و قیمت بازار",
-    "تم روشن و تیره",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "وقت‌نگار",
+      url: `${siteUrl}/`,
+      inLanguage: "fa-IR",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${siteUrl}/#software`,
+      name: "وقت‌نگار",
+      description: siteDescription,
+      applicationCategory: "ProductivityApplication",
+      applicationSubCategory: "افزونهٔ مرورگر",
+      operatingSystem: "Chrome, Microsoft Edge, Firefox",
+      softwareVersion: "2.0.0",
+      url: `${siteUrl}/`,
+      image: siteImage,
+      isAccessibleForFree: true,
+      inLanguage: "fa-IR",
+      featureList: [
+        "مدیریت وظایف و عادت‌ها",
+        "تقویم شمسی و یادداشت‌ها",
+        "داشبورد روزانه در صفحهٔ تب جدید مرورگر",
+        "نمایش آب‌وهوا و اطلاعات بازار",
+        "تم روشن و تیره",
+      ],
+    },
   ],
 };
 
